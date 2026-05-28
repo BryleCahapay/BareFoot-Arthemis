@@ -64,18 +64,18 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-2xl font-bold text-white sm:text-3xl">My Account</h1>
-      <p className="mt-1 text-sm text-slate-400">Manage your profile and view your orders.</p>
+      <h1 className="text-2xl font-bold text-[#3d3229] sm:text-3xl">My Account</h1>
+      <p className="mt-1 text-sm text-[#6b5a4a]">Manage your profile and view your orders.</p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
         {/* Profile Card */}
-        <div className="rounded-2xl border border-slate-700/30 bg-slate-800/40 p-6 backdrop-blur-xl">
+        <div className="rounded-lg border border-[#e0d5c8] bg-white p-6">
           <div className="flex flex-col items-center text-center">
             <button onClick={() => fileRef.current?.click()} className="group relative">
               {avatar ? (
-                <img src={avatar} alt="avatar" className="h-20 w-20 rounded-full object-cover shadow-xl shadow-amber-500/20 ring-2 ring-amber-500/30" />
+                <img src={avatar} alt="avatar" className="h-20 w-20 rounded-full object-cover ring-2 ring-[#8B7355]/30" />
               ) : (
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-2xl font-bold text-white shadow-xl shadow-amber-500/20">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#8B7355] text-2xl font-bold text-white ring-2 ring-[#8B7355]/30">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -91,45 +91,45 @@ export default function ProfilePage() {
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-xl border border-slate-600/30 bg-slate-700/30 px-4 py-2 text-sm text-white text-center outline-none focus:border-amber-400/60"
+                  className="w-full rounded-lg border border-[#e0d5c8] bg-[#f5f0eb] px-4 py-2 text-sm text-[#3d3229] text-center outline-none focus:border-[#8B7355]/50"
                   placeholder="Full Name"
                 />
                 <input
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full rounded-xl border border-slate-600/30 bg-slate-700/30 px-4 py-2 text-sm text-white text-center outline-none focus:border-amber-400/60"
+                  className="w-full rounded-lg border border-[#e0d5c8] bg-[#f5f0eb] px-4 py-2 text-sm text-[#3d3229] text-center outline-none focus:border-[#8B7355]/50"
                   placeholder="Email"
                 />
                 <input
                   type="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full rounded-xl border border-slate-600/30 bg-slate-700/30 px-4 py-2 text-sm text-white text-center outline-none focus:border-amber-400/60"
+                  className="w-full rounded-lg border border-[#e0d5c8] bg-[#f5f0eb] px-4 py-2 text-sm text-[#3d3229] text-center outline-none focus:border-[#8B7355]/50"
                   placeholder="Phone"
                 />
                 <input
                   type="text"
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
-                  className="w-full rounded-xl border border-slate-600/30 bg-slate-700/30 px-4 py-2 text-sm text-white text-center outline-none focus:border-amber-400/60"
+                  className="w-full rounded-lg border border-[#e0d5c8] bg-[#f5f0eb] px-4 py-2 text-sm text-[#3d3229] text-center outline-none focus:border-[#8B7355]/50"
                   placeholder="Address"
                 />
                 <div className="flex gap-2">
-                  <button onClick={saveProfile} className="flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-amber-500/30 transition hover:from-amber-600 hover:to-amber-700">
+                  <button onClick={saveProfile} className="flex-1 rounded-lg bg-[#8B7355] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#7a644a]">
                     Save
                   </button>
-                  <button onClick={() => setEditing(false)} className="rounded-xl border border-slate-600/30 px-4 py-2 text-xs text-slate-400 transition hover:border-slate-500/40 hover:text-slate-200">
+                  <button onClick={() => setEditing(false)} className="rounded-lg border border-[#e0d5c8] px-4 py-2 text-xs text-[#6b5a4a] transition hover:border-[#8B7355]/50 hover:text-[#8B7355]">
                     Cancel
                   </button>
                 </div>
               </div>
             ) : (
               <>
-                <h2 className="mt-4 text-lg font-bold text-white">{user.name}</h2>
-                <p className="text-sm text-slate-400">{user.email}</p>
-                <p className="mt-1 text-xs text-slate-500">Member since March 2026</p>
-                <button onClick={() => setEditing(true)} className="mt-4 w-full rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold text-amber-400 transition hover:bg-amber-500/20">
+                <h2 className="mt-4 text-lg font-bold text-[#3d3229]">{user.name}</h2>
+                <p className="text-sm text-[#6b5a4a]">{user.email}</p>
+                <p className="mt-1 text-xs text-[#8B7355]/70">Member since March 2026</p>
+                <button onClick={() => setEditing(true)} className="mt-4 w-full rounded-lg border border-[#e0d5c8] px-4 py-2.5 text-xs font-semibold text-[#6b5a4a] transition hover:bg-[#ede6dc] hover:text-[#3d3229]">
                   Edit Profile
                 </button>
               </>
@@ -141,27 +141,27 @@ export default function ProfilePage() {
               { label: "Wishlist", value: "8 items" },
               { label: "Reviews", value: "5" },
             ].map((stat) => (
-              <div key={stat.label} className="flex items-center justify-between rounded-xl bg-slate-800/20 px-4 py-2.5">
-                <span className="text-xs text-slate-500">{stat.label}</span>
-                <span className="text-sm font-medium text-white">{stat.value}</span>
+              <div key={stat.label} className="flex items-center justify-between rounded-lg bg-[#f5f0eb] px-4 py-2.5">
+                <span className="text-xs text-[#8B7355]/70">{stat.label}</span>
+                <span className="text-sm font-medium text-[#3d3229]">{stat.value}</span>
               </div>
             ))}
           </div>
         </div>
 
         <div className="lg:col-span-2 space-y-4">
-          <div className="rounded-2xl border border-slate-700/30 bg-slate-800/40 p-6 backdrop-blur-xl">
-            <h2 className="text-lg font-semibold text-white">Recent Orders</h2>
+          <div className="rounded-lg border border-[#e0d5c8] bg-white p-6">
+            <h2 className="text-lg font-semibold text-[#3d3229]">Recent Orders</h2>
             <div className="mt-4 space-y-2">
               {recentOrders.map((order) => (
-                <div key={order.id} className="flex items-center justify-between rounded-xl border border-slate-700/20 bg-slate-800/20 px-5 py-3.5 transition hover:bg-slate-700/20">
+                <div key={order.id} className="flex items-center justify-between rounded-lg border border-[#e0d5c8] bg-[#f5f0eb]/50 px-5 py-3.5 transition hover:bg-[#ede6dc]">
                   <div>
-                    <p className="text-sm font-medium text-white">{order.id}</p>
-                    <p className="text-xs text-slate-500">{order.date}</p>
+                    <p className="text-sm font-medium text-[#3d3229]">{order.id}</p>
+                    <p className="text-xs text-[#8B7355]/70">{order.date}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-bold text-white">₱{order.total.toLocaleString()}</p>
-                    <span className={`text-[10px] font-semibold uppercase tracking-wider ${order.status === "Delivered" ? "text-emerald-400" : "text-amber-400"}`}>
+                    <p className="text-sm font-bold text-[#8B7355]">₱{order.total.toLocaleString()}</p>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6b5a4a]">
                       {order.status}
                     </span>
                   </div>
@@ -170,8 +170,8 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-700/30 bg-slate-800/40 p-6 backdrop-blur-xl">
-            <h2 className="text-lg font-semibold text-white">Account Settings</h2>
+          <div className="rounded-lg border border-[#e0d5c8] bg-white p-6">
+            <h2 className="text-lg font-semibold text-[#3d3229]">Account Settings</h2>
             <div className="mt-4 space-y-3">
               {[
                 { label: "Full Name", value: form.name, key: "name" },
@@ -179,12 +179,12 @@ export default function ProfilePage() {
                 { label: "Phone Number", value: form.phone, key: "phone" },
                 { label: "Shipping Address", value: form.address, key: "address" },
               ].map((field) => (
-                <div key={field.key} className="flex items-center justify-between rounded-xl border border-slate-700/20 bg-slate-800/20 px-4 py-3">
+                <div key={field.key} className="flex items-center justify-between rounded-lg border border-[#e0d5c8] bg-[#f5f0eb]/50 px-4 py-3">
                   <div>
-                    <p className="text-xs text-slate-500">{field.label}</p>
-                    <p className="mt-0.5 text-sm font-medium text-white">{field.value}</p>
+                    <p className="text-xs text-[#8B7355]/70">{field.label}</p>
+                    <p className="mt-0.5 text-sm font-medium text-[#3d3229]">{field.value}</p>
                   </div>
-                  <button onClick={() => setEditing(true)} className="text-xs text-amber-400 transition hover:text-amber-300">Change</button>
+                  <button onClick={() => setEditing(true)} className="text-xs text-[#6b5a4a] transition hover:text-[#8B7355]">Change</button>
                 </div>
               ))}
             </div>

@@ -57,12 +57,12 @@ function ProductsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">All Products</h1>
-        <p className="text-sm text-slate-400">Browse our collection of pet supplies and accessories.</p>
+        <h1 className="text-2xl font-bold text-[#3d3229] sm:text-3xl">All Products</h1>
+        <p className="text-sm text-[#6b5a4a]">Browse our collection of pet supplies and accessories.</p>
       </div>
 
-      <div className="mt-6 flex items-center gap-2 rounded-xl border border-slate-700/30 bg-slate-800/40 px-4 py-2.5 backdrop-blur-sm max-w-md">
-        <svg className="h-4 w-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="mt-6 flex items-center gap-2 rounded-lg border border-[#e0d5c8] bg-white px-4 py-2.5 max-w-md">
+        <svg className="h-4 w-4 shrink-0 text-[#8B7355]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input
@@ -70,7 +70,7 @@ function ProductsPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search products..."
-          className="w-full bg-transparent text-sm text-slate-300 outline-none placeholder:text-slate-500"
+          className="w-full bg-transparent text-sm text-[#3d3229] outline-none placeholder:text-[#8B7355]/50"
         />
       </div>
 
@@ -79,10 +79,10 @@ function ProductsPage() {
           <button
             key={cat}
             onClick={() => setSelectedCat(cat)}
-            className={`rounded-xl px-4 py-2 text-xs font-medium transition ${
+            className={`rounded-lg px-4 py-2 text-xs font-medium transition ${
               selectedCat === cat
-                ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
-                : "bg-slate-800/40 text-slate-400 border border-slate-700/30 hover:border-slate-600/40 hover:text-slate-300"
+                ? "bg-[#8B7355] text-white border border-[#8B7355]"
+                : "bg-white text-[#6b5a4a] border border-[#e0d5c8] hover:bg-[#ede6dc] hover:text-[#3d3229]"
             }`}
           >
             {cat}
@@ -94,10 +94,10 @@ function ProductsPage() {
         {filtered.map((product) => (
           <div
             key={product.id}
-            className="group relative rounded-2xl border border-slate-700/30 bg-slate-800/40 p-5 backdrop-blur-xl transition hover:border-slate-600/40 hover:shadow-xl"
+            className="group relative rounded-lg border border-[#e0d5c8] bg-white p-5 transition hover:border-[#8B7355]/50"
           >
             {product.badge && (
-              <span className="absolute top-3 left-3 z-10 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-lg">
+              <span className="absolute top-3 left-3 z-10 rounded-lg bg-[#8B7355] px-2.5 py-0.5 text-[10px] font-bold text-white">
                 {product.badge}
               </span>
             )}
@@ -105,8 +105,8 @@ function ProductsPage() {
               onClick={() => toggleWishlist(product.id)}
               className={`absolute top-3 right-3 z-10 rounded-lg p-1.5 transition ${
                 wishlist.includes(product.id)
-                  ? "text-red-400"
-                  : "text-slate-500 hover:text-red-400"
+                  ? "text-[#8B7355]"
+                  : "text-[#6b5a4a] hover:text-[#8B7355]"
               }`}
             >
               <svg className="h-4 w-4" fill={wishlist.includes(product.id) ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
@@ -114,14 +114,14 @@ function ProductsPage() {
               </svg>
             </button>
             <Link href={"/products/" + product.id} className="block">
-              <div className="flex h-28 w-full items-center justify-center rounded-xl bg-gradient-to-br from-amber-500/10 to-amber-600/5 text-5xl transition group-hover:scale-110">
+              <div className="flex h-28 w-full items-center justify-center rounded-lg bg-[#f5f0eb] text-5xl transition group-hover:scale-110">
                 {product.image}
               </div>
-              <h3 className="mt-4 text-sm font-semibold text-white group-hover:text-amber-400 transition">{product.name}</h3>
-              <p className="mt-0.5 text-xs text-slate-500">{product.category}</p>
-              <p className="mt-2 text-lg font-bold text-amber-400">₱{product.price.toLocaleString()}</p>
+              <h3 className="mt-4 text-sm font-semibold text-[#3d3229] transition">{product.name}</h3>
+              <p className="mt-0.5 text-xs text-[#8B7355]/70">{product.category}</p>
+              <p className="mt-2 text-lg font-bold text-[#3d3229]">₱{product.price.toLocaleString()}</p>
             </Link>
-            <button className="mt-4 w-full rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold text-amber-400 transition hover:bg-amber-500/20">
+            <button className="mt-4 w-full rounded-lg bg-[#8B7355] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#7a644a]">
               Add to Cart
             </button>
           </div>
@@ -131,8 +131,8 @@ function ProductsPage() {
       {filtered.length === 0 && (
         <div className="mt-16 text-center">
           <p className="text-4xl">🔍</p>
-          <p className="mt-4 text-lg font-medium text-slate-300">No products found</p>
-          <p className="mt-1 text-sm text-slate-500">Try a different search or category.</p>
+          <p className="mt-4 text-lg font-medium text-[#3d3229]/80">No products found</p>
+          <p className="mt-1 text-sm text-[#6b5a4a]">Try a different search or category.</p>
         </div>
       )}
     </div>

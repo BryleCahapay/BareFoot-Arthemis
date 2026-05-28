@@ -38,17 +38,17 @@ export default function WishlistPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-2xl font-bold text-white sm:text-3xl">My Wishlist</h1>
-      <p className="mt-1 text-sm text-slate-400">{items.length} saved item{items.length !== 1 && "s"}</p>
+      <h1 className="text-2xl font-bold text-[#3d3229] sm:text-3xl">My Wishlist</h1>
+      <p className="mt-1 text-sm text-[#6b5a4a]">{items.length} saved item{items.length !== 1 && "s"}</p>
 
       {items.length === 0 ? (
-        <div className="mt-16 flex flex-col items-center justify-center rounded-2xl border border-slate-700/30 bg-slate-800/30 p-16 backdrop-blur-xl">
+        <div className="mt-16 flex flex-col items-center justify-center rounded-lg border border-[#e0d5c8] bg-white p-16">
           <p className="text-5xl">♡</p>
-          <p className="mt-4 text-xl font-semibold text-slate-300">Your wishlist is empty</p>
-          <p className="mt-1 text-sm text-slate-500">Click the heart icon on any product to save it here.</p>
+          <p className="mt-4 text-xl font-semibold text-[#3d3229]/80">Your wishlist is empty</p>
+          <p className="mt-1 text-sm text-[#6b5a4a]">Click the heart icon on any product to save it here.</p>
           <Link
             href="/products"
-            className="mt-6 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-amber-500/30 transition hover:from-amber-600 hover:to-amber-700"
+            className="mt-6 rounded-lg bg-[#8B7355] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#7a644a]"
           >
             Browse Products
           </Link>
@@ -58,25 +58,25 @@ export default function WishlistPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="group relative rounded-2xl border border-slate-700/30 bg-slate-800/40 p-5 backdrop-blur-xl transition hover:border-slate-600/40 hover:shadow-xl"
+              className="group relative rounded-lg border border-[#e0d5c8] bg-white p-5 transition hover:border-[#8B7355]/50"
             >
               <button
                 onClick={() => removeItem(item.id)}
-                className="absolute top-3 right-3 z-10 rounded-lg p-1.5 text-red-400 transition hover:text-red-300"
+                className="absolute top-3 right-3 z-10 rounded-lg p-1.5 text-[#6b5a4a] transition hover:text-[#8B7355]"
               >
                 <svg className="h-4 w-4" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
               <Link href={"/products/" + item.id} className="block">
-                <div className="flex h-28 w-full items-center justify-center rounded-xl bg-gradient-to-br from-amber-500/10 to-amber-600/5 text-5xl transition group-hover:scale-110">
+                <div className="flex h-28 w-full items-center justify-center rounded-lg bg-[#f5f0eb] text-5xl transition group-hover:scale-110">
                   {item.image}
                 </div>
-                <h3 className="mt-4 text-sm font-semibold text-white group-hover:text-amber-400 transition">{item.name}</h3>
-                <p className="mt-1 text-lg font-bold text-amber-400">₱{item.price.toLocaleString()}</p>
+                <h3 className="mt-4 text-sm font-semibold text-[#3d3229] transition group-hover:text-[#8B7355]">{item.name}</h3>
+                <p className="mt-1 text-lg font-bold text-[#3d3229]">₱{item.price.toLocaleString()}</p>
               </Link>
               <div className="mt-4 flex gap-2">
-                <button className="flex-1 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-400 transition hover:bg-amber-500/20">
+                <button className="flex-1 rounded-lg bg-[#8B7355] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#7a644a]">
                   Add to Cart
                 </button>
               </div>
